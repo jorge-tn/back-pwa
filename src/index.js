@@ -4,8 +4,6 @@ import app from './app.js'; // Importamos tu configuración de express
 
 const { MONGO_URI } = process.env;
 
-// Conectamos a la BD. 
-// Usamos una promesa para asegurar que Vercel espere la conexión.
 const connectDB = async () => {
   if (mongoose.connection.readyState === 0) {
     try {
@@ -17,8 +15,6 @@ const connectDB = async () => {
   }
 };
 
-// Ejecutamos la conexión
 connectDB();
 
-// Exportamos la app para que Vercel la convierta en "Serverless Function"
 export default app;
