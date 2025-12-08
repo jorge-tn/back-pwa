@@ -14,23 +14,17 @@ app.use(cors());
 app.use(express.json());
 app.use(morgan('dev'));
 
-app.get('/', (req, res) =>
-    res.json({ ok: true, name: 'todo-pwa-api' })
-);
-
+app.get('/', (req, res) => res.json({ok: true, name: 'todo-pwa-api'}));
 app.use('/api/tasks', taskRoutes);
 app.use('/api/auth', authRoutes);
 
 const { PORT = 4000, MONGO_URI } = process.env;
 
-mongoose
-  .connect(MONGO_URI)
-  .then(() => {
-    app.listen(PORT, () =>
-      console.log(`server listening on port ${PORT}`)
-    );
-  })
-  .catch((err) => {
-    console.error('error al conectar base de datos', err);
+mongoose.connect(MONGO_URI, { dbName: 'PWA_todo' })
+.then(() => {
+    console.log('Conectado a MongoDB:', mongoose.connection.name);
+    app.listen(PORT, () => console.log(`API corriendo en http://localhost:${PORT}`));
+}).catch(err => {
+    console.error('✕ Error al conectar a MongoDB', err);
     process.exit(1);
-  });
+});
